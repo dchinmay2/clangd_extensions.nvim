@@ -1,5 +1,6 @@
 local list_contains = vim.list_contains
 local api = vim.api
+local hl = vim.hl or vim.highlight
 local conf = require("clangd_extensions.config").options.ast
 local utils = require("clangd_extensions.utils")
 
@@ -150,7 +151,7 @@ local function highlight_detail(ast_buf)
     utils.validate({ ast_buf = { ast_buf, { "number" } } })
 
     for linenum, range in pairs(M.detail_pos[ast_buf]) do
-        vim.highlight.range(
+        hl.range(
             ast_buf,
             M.nsid,
             conf.highlights.detail,
@@ -240,7 +241,7 @@ function M.update_highlight(source_buf, ast_buf)
     local curline_ranges = M.node_pos[source_buf][ast_buf][curline]
     if not curline_ranges then return end
 
-    vim.highlight.range(
+    hl.range(
         source_buf,
         M.nsid,
         "Search",
