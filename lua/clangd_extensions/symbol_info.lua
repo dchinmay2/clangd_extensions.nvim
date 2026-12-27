@@ -1,6 +1,5 @@
 local api = vim.api
-local nvim_get_current_buf = api.nvim_get_current_buf
-local utils = require("clangd_extensions.utils")
+local uri_from_bufnr = vim.uri and vim.uri.from_buf or vim.uri_from_bufnr
 
 ---@class ClangdExt.SymbolInfo
 local M = {}
@@ -8,7 +7,7 @@ local M = {}
 ---@param err? lsp.ResponseError
 ---@param result? Clangd.SymbolDetails[]
 local function handler(err, result)
-    utils.validate({
+    require("clangd_extensions.utils").validate({
         err = { err, { "table", "nil" }, true },
         result = { result, { "table", "nil" }, true },
     })
@@ -37,17 +36,22 @@ local function handler(err, result)
 end
 
 function M.show_symbol_info()
-    local bufnr = nvim_get_current_buf()
+    local bufnr = api.nvim_get_current_buf()
 
-    utils.buf_request_method("textDocument/symbolInfo", {
-        textDocument = {
-            uri = vim.uri_from_bufnr(bufnr),
+    require("clangd_extensions.utils").buf_request_method(
+        "textDocument/symbolInfo",
+        {
+            textDocument = {
+                uri = uri_from_bufnr(bufnr),
+            },
+            position = {
+                line = vim.fn.getcurpos()[2] - 1,
+                character = vim.fn.getcurpos()[3] - 1,
+            },
         },
-        position = {
-            line = vim.fn.getcurpos()[2] - 1,
-            character = vim.fn.getcurpos()[3] - 1,
-        },
-    }, handler, bufnr)
+        handler,
+        bufnr
+    )
 end
 
 return M

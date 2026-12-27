@@ -1,6 +1,7 @@
 local api = vim.api
 local nvim_get_current_buf = api.nvim_get_current_buf
 local utils = require("clangd_extensions.utils")
+local uri_from_bufnr = vim.uri and vim.uri.from_buf or vim.uri_from_bufnr
 local type_hierarchy_augroup =
     api.nvim_create_augroup("ClangdTypeHierarchy", {})
 
@@ -148,7 +149,7 @@ function M.show_hierarchy()
 
     utils.buf_request_method("textDocument/typeHierarchy", {
         textDocument = {
-            uri = vim.uri_from_bufnr(bufnr),
+            uri = uri_from_bufnr(bufnr),
         },
         position = {
             line = vim.fn.getcurpos()[2] - 1,

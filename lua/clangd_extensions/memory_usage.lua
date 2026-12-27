@@ -1,6 +1,7 @@
 local api = vim.api
 local nvim_get_current_buf = api.nvim_get_current_buf
 local ceil = math.ceil
+local uri_to_fname = vim.uri and vim.uri.to_fname or vim.uri_to_fname
 local utils = require("clangd_extensions.utils")
 
 ---@class Clangd.MemoryTreeSpec
@@ -52,10 +53,9 @@ end
 local function format_name(name)
     utils.validate({ name = { name, { "string" } } })
 
-    if name:sub(1, 7) == "file://" then name = vim.uri_to_fname(name) end
-    local cwd = vim.fn.getcwd()
-    if name:sub(1, cwd:len()) == cwd then name = name:sub(cwd:len() + 2, -1) end
-    return name
+    if name:sub(1, 7) == "file://" then name = uri_to_fname(name) end
+    local cwd = uv.cwd() or vim.fn.getcwd()
+    return name:sub(1, cwd:len()) == cwd and name:sub(cwd:len() + 2, -1) or name
 end
 
 ---@param node Clangd.MemoryTree

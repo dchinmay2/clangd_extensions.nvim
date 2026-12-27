@@ -1,6 +1,8 @@
 local api = vim.api
 local nvim_get_current_buf = api.nvim_get_current_buf
 local utils = require("clangd_extensions.utils")
+local uri_from_bufnr = vim.uri and vim.uri.from_buf or vim.uri_from_bufnr
+local uri_to_fname = vim.uri and vim.uri.to_fname or vim.uri_to_fname
 
 ---@class ClangdExt.SwitchSourceHeader
 local M = {}
@@ -19,16 +21,15 @@ local function handler(err, uri)
             false,
             {}
         )
-        return
+    else
+        vim.cmd.edit({ args = { vim.fn.fnameescape(uri_to_fname(uri)) } })
     end
-
-    vim.cmd.edit(vim.uri_to_fname(uri))
 end
 
 function M.switch_source_header()
     local bufnr = nvim_get_current_buf()
     utils.buf_request_method("textDocument/switchSourceHeader", {
-        uri = vim.uri_from_bufnr(bufnr),
+        uri = uri_from_bufnr(bufnr),
     }, handler, bufnr)
 end
 
