@@ -3,6 +3,7 @@ local api = vim.api
 local hl = vim.hl or vim.highlight
 local conf = require("clangd_extensions.config").options.ast
 local utils = require("clangd_extensions.utils")
+local uri_from_bufnr = vim.uri and vim.uri.from_buf or vim.uri_from_bufnr
 
 local nvim_get_current_buf = api.nvim_get_current_buf
 local augroup = api.nvim_create_augroup
@@ -266,7 +267,7 @@ function M.display_ast(line1, line2)
     local bufnr = nvim_get_current_buf()
 
     utils.buf_request_method("textDocument/ast", {
-        textDocument = { uri = vim.uri_from_bufnr(bufnr) },
+        textDocument = { uri = uri_from_bufnr(bufnr) },
         range = {
             start = {
                 line = line1 - 1,
