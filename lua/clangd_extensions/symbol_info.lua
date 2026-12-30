@@ -1,4 +1,5 @@
 local api = vim.api
+---@diagnostic disable-next-line: deprecated
 local uri_from_bufnr = vim.uri and vim.uri.from_buf or vim.uri_from_bufnr
 
 ---@class ClangdExt.SymbolInfo

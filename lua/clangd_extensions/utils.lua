@@ -32,9 +32,10 @@ function M.buf_request_method(method, params, handler, bufnr)
         bufnr = { bufnr, { "number" } },
     })
 
-    local clients = vim.lsp.get_clients({ bufnr = bufnr, method = method })
+    local lsp_method = method --[[@as vim.lsp.protocol.Method.ClientToServer.Request]]
+    local clients = vim.lsp.get_clients({ bufnr = bufnr, method = lsp_method })
     for _, client in ipairs(clients) do
-        client:request(method, params, handler, bufnr)
+        client:request(lsp_method, params, handler, bufnr)
     end
 end
 

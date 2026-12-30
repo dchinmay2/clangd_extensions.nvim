@@ -1,4 +1,4 @@
----@enum Clangd.SymbolKind
+---@type string[]
 local symbol_kind = {
     "File",
     "Module",

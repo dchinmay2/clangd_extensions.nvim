@@ -3,6 +3,7 @@ local api = vim.api
 local hl = vim.hl or vim.highlight
 local conf = require("clangd_extensions.config").options.ast
 local utils = require("clangd_extensions.utils")
+---@diagnostic disable-next-line: deprecated
 local uri_from_bufnr = vim.uri and vim.uri.from_buf or vim.uri_from_bufnr
 
 local nvim_get_current_buf = api.nvim_get_current_buf
@@ -14,10 +15,12 @@ local M = {}
 
 --- node_pos[source_buf][ast_buf][linenum] = { start = start, end = end }
 --- position of node in `source_buf` corresponding to line no. `linenum` in `ast_buf`
+---@type table<integer, table<integer, table<integer, { start: [integer, integer], end: [integer, integer] }>>>
 M.node_pos = {}
 
 --- detail_pos[ast_buf][linenum] = { start = start, end = end }
 --- position of `detail` in line no. `linenum` of `ast_buf`
+---@type table<integer, table<integer, { start: integer, end: integer }>>
 M.detail_pos = {}
 
 M.nsid = api.nvim_create_namespace("clangd_extensions")
@@ -214,8 +217,8 @@ local function handler(err, ASTNode)
     highlight_detail(ast_buf)
 
     vim.keymap.set("n", "q", function()
-        pcall(vim.api.nvim_buf_delete, ast_buf, { force = true })
-        pcall(vim.api.nvim_win_close, ast_win, true)
+        pcall(api.nvim_buf_delete, ast_buf, { force = true })
+        pcall(api.nvim_win_close, ast_win, true)
     end, { buffer = ast_buf })
 end
 

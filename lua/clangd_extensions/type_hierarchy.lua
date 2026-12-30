@@ -1,20 +1,23 @@
 local api = vim.api
 local nvim_get_current_buf = api.nvim_get_current_buf
 local utils = require("clangd_extensions.utils")
+---@diagnostic disable-next-line: deprecated
 local uri_from_bufnr = vim.uri and vim.uri.from_buf or vim.uri_from_bufnr
 local type_hierarchy_augroup =
     api.nvim_create_augroup("ClangdTypeHierarchy", {})
 
 ---@class ClangdExt.TypeHierarchy
 local M = {}
+---@type table<integer, table<string, lsp.Location>>
 M.type_to_location = {}
+---@type table<integer, 'utf-8'|'utf-16'|'utf-32'>
 M.offset_encoding = {}
 
 ---@param node Clangd.TypeHierarchyItem
 ---@param visited table
 ---@param result string[]
 ---@param padding string
----@param type_to_location table
+---@param type_to_location table<string, lsp.Location>
 ---@return string[] result
 local function format_tree(node, visited, result, padding, type_to_location)
     utils.validate({
@@ -108,6 +111,7 @@ local function handler(err, result, ctx)
     local winbar = api.nvim_get_option_value("winbar", {})
     local numlines = winbar == "" and #lines or #lines + 1
     local winheight = math.min(numlines, 15)
+    ---@diagnostic disable-next-line: deprecated
     api.nvim_win_set_height(0, winheight)
 
     -- Set highlights

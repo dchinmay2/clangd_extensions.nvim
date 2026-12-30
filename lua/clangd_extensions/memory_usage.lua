@@ -1,9 +1,11 @@
 local api = vim.api
-local uv = vim.uv or vim.loop
 local nvim_get_current_buf = api.nvim_get_current_buf
 local ceil = math.ceil
-local uri_to_fname = vim.uri and vim.uri.to_fname or vim.uri_to_fname
 local utils = require("clangd_extensions.utils")
+---@diagnostic disable-next-line: deprecated
+local uv = vim.uv or vim.loop
+---@diagnostic disable-next-line: deprecated
+local uri_to_fname = vim.uri and vim.uri.to_fname or vim.uri_to_fname
 
 ---@class Clangd.MemoryTreeSpec
 ---@field _total number

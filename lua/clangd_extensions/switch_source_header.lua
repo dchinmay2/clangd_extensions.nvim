@@ -1,7 +1,9 @@
 local api = vim.api
 local nvim_get_current_buf = api.nvim_get_current_buf
 local utils = require("clangd_extensions.utils")
+---@diagnostic disable-next-line: deprecated
 local uri_from_bufnr = vim.uri and vim.uri.from_buf or vim.uri_from_bufnr
+---@diagnostic disable-next-line: deprecated
 local uri_to_fname = vim.uri and vim.uri.to_fname or vim.uri_to_fname
 
 ---@class ClangdExt.SwitchSourceHeader
